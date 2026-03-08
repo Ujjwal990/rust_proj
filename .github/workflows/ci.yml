@@ -61,7 +61,7 @@ jobs:
 
       - name: Run tests
         env:
-          DATABASE_URL: sqlite::memory:
+          DATABASE_URL: "sqlite::memory:"
           JWT_SECRET: test-secret-for-ci
         run: cargo test --all-features
 
