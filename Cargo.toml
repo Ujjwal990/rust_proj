@@ -1,0 +1,62 @@
+[package]
+name = "taskflow-api"
+version = "0.1.0"
+edition = "2021"
+description = "A production-ready task management REST API built with Rust and Axum"
+license = "MIT"
+repository = "https://github.com/yourusername/taskflow-api"
+keywords = ["axum", "rest-api", "sqlite", "jwt", "async"]
+
+[[bin]]
+name = "taskflow-api"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Web framework
+axum = { version = "0.7", features = ["macros"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "sqlite"] }
+
+# UUIDs
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Auth
+jsonwebtoken = "9"
+argon2 = "0.5"
+
+# HTTP middleware
+tower-http = { version = "0.5", features = ["cors", "trace", "compression-gzip", "request-id"] }
+
+# Logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = "1"
+anyhow = "1"
+
+# Config / env
+dotenvy = "0.15"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+[dev-dependencies]
+tower = { version = "0.4", features = ["util"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

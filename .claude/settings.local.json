@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cargo build)",
+      "Bash(/Users/ujjwal/.cargo/bin/cargo build)",
+      "Bash(brew list rust)",
+      "Read(//opt/homebrew/bin/**)"
+    ]
+  }
+}
